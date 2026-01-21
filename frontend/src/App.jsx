@@ -177,19 +177,19 @@ export default function App() {
         <table style={{ ...table, background: t.table, color: t.text }}>
           <thead>
             <tr>
-              <th>Device</th>
-              <th>Temperature (°C)</th>
-              <th>Humidity (%)</th>
-              <th>Timestamp</th>
+            <th style={th}>Device</th>
+            <th style={th}>Temperature (°C)</th>
+            <th style={th}>Humidity (%)</th>
+            <th style={th}>Timestamp</th>
             </tr>
           </thead>
           <tbody>
             {filteredByDate.map((r, i) => (
               <tr key={i}>
-                <td>{r.device_id}</td>
-                <td>{r.temperature}</td>
-                <td>{r.humidity}</td>
-                <td>{r.timestamp}</td>
+                 <td style={td}>{r.device_id}</td>
+                 <td style={td}>{r.temperature}</td>
+                 <td style={td}>{r.humidity}</td>
+                 <td style={td}>{r.timestamp}</td>
               </tr>
             ))}
           </tbody>
@@ -335,7 +335,21 @@ const exportBtn = {
 const table = {
   width: '100%',
   borderCollapse: 'collapse',
+  tableLayout: 'fixed',
   marginBottom: 40
+};
+
+const th = {
+  textAlign: 'left',
+  padding: '12px 16px',
+  borderBottom: '2px solid #ccc',
+  fontWeight: 600
+};
+
+const td = {
+  textAlign: 'left',
+  padding: '12px 16px',
+  borderBottom: '1px solid #e0e0e0'
 };
 
 const themeBtn = {
