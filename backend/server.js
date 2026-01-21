@@ -40,7 +40,7 @@ setInterval(async () => {
         .lt('last_seen', cutoffTime);    
   
       if (!error && data?.length) {
-        console.log(`🔄 Marked ${data.length} device(s) offline`);
+        console.log(`Marked ${data.length} device(s) offline`);
       }
     } catch (err) {
       console.error('Offline checker error:', err.message);
