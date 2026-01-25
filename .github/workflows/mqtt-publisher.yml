@@ -1,0 +1,27 @@
+name: MQTT Publisher Scheduler
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"   # every 5 minutes
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+
+      - name: Install dependencies
+        working-directory: mqtt-publisher
+        run: npm install
+
+      - name: Run MQTT publisher
+        working-directory: mqtt-publisher
+        run: node publisher.js
