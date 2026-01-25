@@ -56,8 +56,8 @@ export default function App() {
   }, []);
 
   const fetchData = async () => {
-    const t = await fetch('http://localhost:4000/api/telemetry/latest').then(r => r.json());
-    const d = await fetch('http://localhost:4000/api/devices').then(r => r.json());
+    const t = await fetch('https://iot-dashboard-backend-7swq.onrender.com/api/telemetry/latest').then(r => r.json());
+    const d = await fetch('https://iot-dashboard-backend-7swq.onrender.com/api/devices').then(r => r.json());
     setTelemetry(t);
     setDevices(d);
   };
