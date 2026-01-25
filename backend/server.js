@@ -20,7 +20,7 @@ app.get('/', (req, res) => {
   res.send('IoT Backend is running');
 });
 
-const PORT = 4000;
+const PORT = process.env.PORT || 4000;
 app.listen(PORT, () => {
   console.log(`Backend running on port ${PORT}`);
 });
