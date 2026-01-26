@@ -1,167 +1,216 @@
-📌 Overview
-Unified IoT Dashboard is a full-stack, real-time IoT monitoring system that demonstrates end-to-end data flow from IoT devices to a modern web dashboard.
+🚀 Live Demo
 
-The system ingests telemetry via MQTT, processes it in a Node.js backend, stores it in Supabase (PostgreSQL), and visualizes it using React with charts, filters, exports, and theme support.
+Frontend (Dashboard): 👉 https://iot-dashboard-liart.vercel.app/
 
-✨ Key Features
+Backend API: 👉https://iot-dashboard-backend-7swq.onrender.com/
 
-🔌 IoT & Backend
-MQTT-based telemetry ingestion
-Automatic device registration
-Online / Offline device status tracking
-Heartbeat-based last seen logic
-REST APIs for devices & telemetry
-Scalable, modular backend structure
+🔗 Live API Endpoints
 
-📊 Frontend Dashboard
-Live telemetry updates (polling)
-Device cards with status indicators
-Search & filter by device ID
-Date range selector (historical data)
-Interactive charts (Temperature & Humidity)
-Click device → view only its data
-CSV export of telemetry
-Dark / Light theme toggle
-Smooth UI animations
-Responsive full-screen layout
+The backend is deployed on Render and exposes the following public APIs for data access:
 
-🧱 Tech Stack
+📡 Devices API
+Returns the list of registered IoT devices along with their current status.
 
+GET https://iot-dashboard-backend-7swq.onrender.com/api/devices
+
+Response includes:
+
+device_id
+
+device_name
+
+status (online/offline)
+
+last_seen
+
+
+📈 Latest Telemetry API
+Returns the most recent telemetry data published by devices.
+
+GET https://iot-dashboard-backend-7swq.onrender.com/api/telemetry/latest
+
+Response includes:
+
+device_id
+
+temperature
+
+humidity
+
+timestamp
+
+⚠️ No local setup required for evaluation. Live data is auto-generated in the cloud.
+
+
+
+🧠 System Architecture
+┌────────────────┐
+│ MQTT Publisher │  (Railway Worker – always running)
+│  (Simulated IoT│
+│   Devices)     │
+└───────┬────────┘
+        │ MQTT (HiveMQ)
+        ▼
+┌────────────────┐
+│ Backend API    │  (Render)
+│ - MQTT Sub     │
+│ - Data Storage│
+│ - Device State│
+└───────┬────────┘
+        │ REST APIs
+        ▼
+┌────────────────┐
+│ Frontend UI    │  (Vercel)
+│ - Live Charts  │
+│ - Device Status│
+│ - Export CSV   │
+└────────────────┘
+
+🔄 How Data Flows
+
+Railway Worker runs a background MQTT publisher (publisher.js)
+
+Publishes telemetry every 5 seconds:
+
+temperature
+
+humidity
+
+timestamp
+
+Backend (Render) subscribes to MQTT topics
+
+Data is stored and device last_seen is updated
+
+Frontend (Vercel) fetches data via APIs and renders:
+
+live device status (online/offline)
+
+charts
+
+telemetry table
+
+🟢 Device Online / Offline Logic
+
+A device is marked ONLINE if data is received recently
+
+Automatically marked OFFLINE if no telemetry is received within the timeout window
+
+This mimics real-world IoT behavior
+
+⚙️ Tech Stack
 Frontend
 
 React (Vite)
+
 Recharts
-Framer Motion
+
+Axios
+
+Deployed on Vercel
 
 Backend
+
 Node.js
-Express.js
+
+Express
+
 MQTT.js
 
-Database
-Supabase (PostgreSQL)
+PostgreSQL / Supabase (if applicable)
 
-Messaging
-MQTT (HiveMQ Public Broker)
+Deployed on Render
 
-📂 Project Structure
-IoT-Dashboard/
-│
+MQTT
+
+Public broker: HiveMQ
+
+Topic format:
+
+iot/device/{device_id}/telemetry
+
+Device Simulation
+
+Node.js MQTT publisher
+
+Runs as a Railway Worker
+
+Fully automated (no manual trigger)
+
+🤖 Automated IoT Simulation (Key Feature)
+
+The MQTT publisher runs continuously in the cloud using Railway Workers.
+
+✔ No evaluator setup
+✔ No local scripts
+✔ Always-on data
+✔ Realistic IoT simulation
+
+This ensures the dashboard always displays live data during evaluation.
+
+📁 Project Structure
+iot-dashboard/
 ├── backend/
-│   ├── server.js
-│   ├── mqttClient.js
-│   ├── db.js
-│   └── routes/
-│       ├── devices.js
-│       └── telemetry.js
+│   ├── server.js              # Express server + MQTT subscriber
+│   ├── api.js                 # REST API routes
+│   ├── db.js                  # Database / Supabase connection
+│   ├── mqtt.js                # MQTT client configuration
+│   ├── package.json
+│   └── README.md
 │
 ├── frontend/
+│   ├── public/
 │   ├── src/
-│   │   ├── App.jsx
-│   │   ├── main.jsx
+│   │   ├── components/        # Reusable UI components
+│   │   ├── services/
+│   │   │   └── api.js         # Axios API client
+│   │   ├── App.jsx            # Main dashboard UI
+│   │   ├── main.jsx           # App bootstrap
+│   │   ├── App.css
 │   │   └── index.css
 │   ├── index.html
-│   └── package.json
+│   ├── vite.config.js
+│   ├── package.json
+│   └── README.md
 │
 ├── mqtt-publisher/
-│   ├── publisher.js
-│   └── package.json
+│   ├── publisher.js           # Simulated IoT device (MQTT publisher)
+│   ├── package.json
+│   └── README.md
 │
-└── README.md
+├── .github/
+│   └── workflows/
+│       └── mqtt-publisher.yml # CI / automation (optional)
+│
+├── .gitignore
+└── README.md                  # Project overview & architecture
 
-🏗️ Architecture Flow
-MQTT Publisher
-      ↓
-MQTT Broker (HiveMQ)
-      ↓
-Node.js Backend
-      ↓
-Supabase (PostgreSQL)
-      ↓
-REST APIs
-      ↓
-React Dashboard
+🧪 Evaluation Notes
 
-⚙️ Setup Instructions
-1️⃣ Clone the Repository
-git clone <repository-url>
-cd IoT-Dashboard
+Open the frontend URL
 
-2️⃣ Backend Setup
-cd backend
-npm install
-node server.js
+Observe live telemetry updating automatically
 
-Backend runs on:
-http://localhost:4000
+No local setup required
 
-3️⃣ Database (Supabase)
+No credentials required
 
-Create the following tables:
+Designed for scalability (multiple devices supported)
 
-devices
-id (uuid, primary key)
-device_id (text)
-device_name (text)
-device_type (text)
-location (text)
-last_seen (timestamp)
-status (text)
-created_at (timestamp)
+🔮 Future Enhancements
 
-telemetry
-id (uuid)
-device_ref (uuid)
-device_id (text)
-temperature (float)
-humidity (float)
-timestamp (timestamp)
+Multiple simulated devices
 
-4️⃣ MQTT Publisher (Simulator)
-cd mqtt-publisher
-npm install
-node publisher.js
+Device grouping & filtering
 
+Alerting on threshold breach
 
-Publishes simulated telemetry every few seconds.
+Role-based authentication
 
-5️⃣ Frontend Setup
-cd frontend
-npm install
-npm run dev
+Historical analytics
 
+👩‍💻 Author
 
-Frontend runs on:
-http://localhost:5173
-
-🔗 API Endpoints
-Devices
-GET /api/devices
-
-Latest Telemetry
-GET /api/telemetry/latest
-
-📤 CSV Export
-Apply filters (device / date)
-Click Export CSV
-Downloads telemetry instantly
-
-🎯 Why This Project Stands Out
-Demonstrates end-to-end IoT data flow
-Uses real protocols (MQTT)
-Implements device lifecycle management
-Includes production-style dashboard features
-Clean, scalable architecture
-Evaluation-ready & industry-relevant
-
-🚀 Future Enhancements
-WebSocket real-time streaming
-Authentication & roles
-Alerts & thresholds
-Map-based device visualization
-Cloud deployment (AWS / GCP)
-
-👤 Author
 Vidhi Chauhan
-Computer Science Engineering
-Full-Stack | IoT | Cloud | UX
+Final-year Computer Science student
+Focused on scalable systems, IoT, and full-stack development
